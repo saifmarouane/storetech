@@ -2,6 +2,134 @@
 @tailwind components;
 @tailwind utilities;
 
+body:has(.premium-navigation-loader) {
+    overflow: hidden;
+}
+
+.premium-navigation-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    cursor: wait;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.16), transparent 35%),
+      rgba(3, 7, 18, 0.94);
+    backdrop-filter: blur(14px);
+    animation: premium-loader-fade-in 180ms ease-out both;
+}
+
+.premium-loader-card {
+    position: relative;
+    z-index: 1;
+    width: min(86vw, 360px);
+    padding: 38px 34px 32px;
+    text-align: center;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035));
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+}
+
+.premium-loader-mark {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    height: 42px;
+    margin-bottom: 24px;
+}
+
+.premium-loader-mark span {
+    width: 7px;
+    border-radius: 999px;
+    background: linear-gradient(to top, #2563eb, #60a5fa);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.7);
+    animation: premium-loader-bars 900ms ease-in-out infinite;
+}
+
+.premium-loader-mark span:nth-child(1) { height: 22px; }
+.premium-loader-mark span:nth-child(2) { height: 40px; animation-delay: 120ms; }
+.premium-loader-mark span:nth-child(3) { height: 29px; animation-delay: 240ms; }
+
+.premium-loader-label {
+    margin: 0;
+    color: #93c5fd;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.premium-loader-message {
+    margin: 9px 0 24px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.premium-loader-progress {
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.premium-loader-progress span {
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, #60a5fa, #fff, #60a5fa, transparent);
+    animation: premium-loader-progress 1.25s ease-in-out infinite;
+}
+
+.premium-loader-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.18;
+    background: #2563eb;
+    animation: premium-loader-float 4s ease-in-out infinite alternate;
+}
+
+.premium-loader-glow-one { top: -180px; left: -120px; }
+.premium-loader-glow-two { right: -160px; bottom: -200px; animation-delay: -2s; }
+
+@keyframes premium-loader-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes premium-loader-bars {
+    0%, 100% { transform: scaleY(0.55); opacity: 0.55; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes premium-loader-progress {
+    from { transform: translateX(-110%); }
+    to { transform: translateX(245%); }
+}
+
+@keyframes premium-loader-float {
+    from { transform: translate3d(0, 0, 0) scale(0.9); }
+    to { transform: translate3d(35px, 25px, 0) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .premium-navigation-loader,
+    .premium-loader-mark span,
+    .premium-loader-progress span,
+    .premium-loader-glow {
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+    }
+}
 
 .range{
     --range-shdw: #3B82F6;
