@@ -31,11 +31,18 @@ const HeaderTop = () => {
         <ul className="flex items-center h-full gap-x-5 max-[370px]:text-sm max-[370px]:gap-x-2">
           <li className="flex items-center gap-x-2 font-semibold">
             <FaHeadphones className="text-white" />
-            <span>+212 666599460</span>
+            <a
+              href="https://wa.me/2126665994603"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contacter StoreTechno sur WhatsApp"
+            >
+              +212 6665994603
+            </a>
           </li>
           <li className="flex items-center gap-x-2 font-semibold">
             <FaRegEnvelope className="text-white text-xl" />
-            <span>top10maroc@gmail.com</span>
+            <a href="mailto:top10maroc@gmail.com">top10maroc@gmail.com</a>
           </li>
         </ul>
         <ul className="flex items-center gap-x-5 h-full max-[370px]:text-sm max-[370px]:gap-x-2 font-semibold">
